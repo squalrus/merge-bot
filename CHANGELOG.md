@@ -2,6 +2,11 @@
 
 User-visible changes, newest first. Follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format and [semver](https://semver.org/) versioning.
 
+## [0.7.2] — 2026-12-16
+
+### Fixed
+- **Security: dev-dependency advisories cleared.** `npm audit` flagged critical `cross-spawn` (Windows command/argument injection, GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f), moderate `glob` (GHSA-qxr8-q827-836c, GHSA-c6wh-w8c3-cv3g) and low `minimatch` (GHSA-3924-r96c-gp9w), all reached only through the ESLint and Jest trees. The `package.json` `overrides` now force `glob` ^14.0.9, `minimatch` ^11.0.13 and `cross-spawn` ^7.1.2; `npm audit` reports 0 vulnerabilities. Nothing bundled into `dist/index.js` changed. (`package.json`, `package-lock.json`)
+
 ## [0.7.1] — 2026-11-11
 
 ### Fixed

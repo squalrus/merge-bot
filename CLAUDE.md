@@ -25,7 +25,7 @@ Guidance for Claude Code when working in this repository.
 
 - `action.yml` declares `runs.using: node20`. Changing the runtime is its own deliberate PR, never a side effect of an unrelated change, since it affects how the action is invoked.
 - `@actions/github` is at v9; `index.js` calls REST methods under `octokit.rest.*` (`octokit.rest.pulls.listReviews`, etc.). A major bump of `@actions/github` or `@actions/core` changes what's bundled into `dist/index.js` — treat it as a breaking-change upgrade, not a version bump.
-- `package.json` has `overrides` forcing `glob@>=9` → `^14.0.4` and `minimatch@>=7` → `^11.0.8` inside jest's dev-only tree, to clear `npm audit` advisories jest hasn't picked up yet. Drop them once jest's own ranges reach patched versions (check with `npm ls glob minimatch`). `deepmerge` (via `jest-config`) has a low-severity advisory with no patched release — accepted, dev-only.
+- `package.json` has `overrides` forcing `glob@>=9` → `^14.0.9`, `minimatch@>=7` → `^11.0.13` and `cross-spawn@7` → `^7.1.2` inside the dev-only Jest/ESLint trees, to clear `npm audit` advisories those tools haven't picked up yet. Drop them once the upstream ranges reach patched versions (check with `npm ls glob minimatch cross-spawn`).
 
 ## Where things are tracked
 
